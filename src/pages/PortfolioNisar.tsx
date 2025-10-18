@@ -63,7 +63,7 @@ export default function PortfolioNisar() {
           <h1 className="text-5xl font-bold text-[#334155] mb-4">
             Nisar Basha's <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-transparent">Portfolio</span>
           </h1>
-          <p className="text-2xl text-gray-600 mb-2">Mobile App Development</p>
+          <p className="text-2xl text-gray-600 mb-2">Mobile App Developer</p>
         </motion.div>
 
         {/* FreeLancer Section */}

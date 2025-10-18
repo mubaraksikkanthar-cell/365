@@ -33,7 +33,7 @@ export default function Team() {
       portfolio: createPageUrl('PortfolioMubarak')
     },
     {
-      name: 'Petch Kumar',
+      name: 'Petchi Kumar',
       role: 'Web Developer',
       image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_68e149243e74b572ed03942b/fc70520c0_kaif.png',
       about: 'Full-stack web developer building modern, responsive applications. Expert in both frontend and backend technologies.',

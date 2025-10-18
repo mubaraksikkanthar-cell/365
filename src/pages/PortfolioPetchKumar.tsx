@@ -59,13 +59,13 @@ export default function PortfolioPetchKumar() {
         >
           <img
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_68e149243e74b572ed03942b/fc70520c0_kaif.png"
-            alt="Petch Kumar"
+            alt="Petchi Kumar"
             className="w-32 h-32 rounded-full mx-auto mb-6 shadow-2xl border-4 border-white"
           />
           <h1 className="text-5xl font-bold text-[#334155] mb-4">
-            Petch Kumar's <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-transparent">Portfolio</span>
+            Petchi Kumar's <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-transparent">Portfolio</span>
           </h1>
-          <p className="text-2xl text-gray-600 mb-2">Web Development</p>
+          <p className="text-2xl text-gray-600 mb-2">Web Developer</p>
         </motion.div>
 
         {/* FreeLancer Section */}

@@ -1,12 +1,12 @@
- 
 import React, { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge as UiBadge } from "@/components/ui/badge"; // UI component renamed
 import {
   Palette, Code, Smartphone, Image, Sparkles,
   Monitor, Layout, ShoppingCart, Gamepad2, GraduationCap,
   Video, Megaphone, FileText, Box, CreditCard, Gift,
-  Bot, Lightbulb, User, ShoppingBag, Figma
+  Bot, Lightbulb, User, ShoppingBag, Figma, Globe,
+  RefreshCcwIcon, UserRoundIcon, Cpu, Calculator, Badge
 } from "lucide-react";
 import ParticleBackground from "../components/ParticleBackground";
 import uiuxImage from "@/assets/service-uiux.jpg";
@@ -20,81 +20,61 @@ export default function Services() {
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const category = urlParams.get('category');
+    const category = urlParams.get("category");
     if (category) {
       setSelectedCategory(category);
       setExpandedService(category);
     }
   }, []);
 
-  const categories = ["All", "UI/UX Design", "Web Development", "Mobile App Development", "Graphic Design"]; // 'Others' category removed
+  const categories = ["All", "UI/UX Design", "Web & App Development", "Graphic Design"];
 
   const services = {
     "UI/UX Design": {
       icon: Figma,
       color: "from-purple-500 to-pink-500",
       image: uiuxImage,
-        subServices: [
-        { name: "UI/UX Design", icon: Figma },
-        { name: "Wireframing", icon: Monitor },
-        { name: "AI Works", icon: Bot }, // Changed icon to Bot
-        { name: "Color Theory", icon: Palette },
-        { name: "Brand Naming", icon: Lightbulb }, // Changed icon to Lightbulb
-      ]
+      subServices: [
+        { name: "Interface Design", icon: Figma },
+        { name: "Wireframing", icon: Cpu },
+        { name: "App & Web Design", icon: Monitor },
+        { name: "User Research", icon: Globe },
+        { name: "AI Works", icon: Bot },
+        { name: "Color & Typography", icon: Palette },
+        { name: "Brand Naming", icon: Lightbulb },
+      ],
     },
-    "Web Development": {
+    "Web & App Development": {
       icon: Code,
       color: "from-blue-500 to-cyan-500",
       image: webImage,
       subServices: [
-        { name: "Static Web Design", icon: FileText },
-        { name: "Dynamic Web Design", icon: Code },
-        { name: "Single Page", icon: Layout }, // Changed icon to Layout for Single Page
-        { name: "E-commerce", icon: ShoppingCart }
-      ]
-    },
-    "Mobile App Development": {
-      icon: Smartphone,
-      color: "from-green-500 to-emerald-500",
-      image: mobileImage,
-      subServices: [
-        { name: "Native App", icon: Smartphone },
-        { name: "Web App", icon: Monitor },
-        { name: "E-commerce", icon: ShoppingCart },
-        { name: "Gaming", icon: Gamepad2 },
-        { name: "Education", icon: GraduationCap }
-      ]
+        { name: "Responsive Websites", icon: Code },
+        { name: "Android Apps", icon: Smartphone },
+        { name: "UI integration", icon: Layout },
+        { name: "Maintenance & Updates", icon: RefreshCcwIcon },
+        { name: "E-commerce Platform", icon: ShoppingCart },
+        { name: "Portfolio & Business Sites", icon: UserRoundIcon },
+      ],
     },
     "Graphic Design": {
       icon: Image,
       color: "from-orange-500 to-red-500",
       image: graphicImage,
       subServices: [
-        { name: "Video Editing", icon: Video },
-        { name: "Advertisements", icon: Megaphone },
-        { name: "Banner/Flex", icon: Image },
-        { name: "3D Model", icon: "3D" }, // Placeholder icon as string "3D"
-        { name: "Poster", icon: FileText },
-        { name: "Logo Design", icon: User }, // Changed icon to User
+        { name: "Logo & Branding", icon: Sparkles },
+        { name: "Poster & Banner", icon: Image },
+        { name: "Brochure & Pamphlet", icon: FileText },
         { name: "Business Card", icon: CreditCard },
-        { name: "Brochure", icon: FileText },
-        { name: "Pamphlet", icon: FileText },
-        { name: "Menu Card", icon: FileText },
-        { name: "Invitation", icon: FileText },
-        { name: "Color Grading", icon: Palette },
-        { name: "Product Post", icon: Box }, // Changed icon to Box
+        { name: "Menu Card and Invitation", icon: Calculator },
         { name: "Product Packing", icon: Box },
-        { name: "Product Design", icon: Box },
-        { name: "Paper Bags", icon: ShoppingBag }, // Changed icon to ShoppingBag
-        { name: "Vinyl Sticker", icon: FileText } // Changed icon to FileText
-      ]
-    }
-    // "Others" category removed
+        { name: "Vinyl Sticker and Label", icon: Badge }, // <-- Updated to Badge icon
+      ],
+    },
   };
 
-  const filteredServices = selectedCategory === "All" 
-    ? Object.keys(services) 
-    : [selectedCategory];
+  const filteredServices =
+    selectedCategory === "All" ? Object.keys(services) : [selectedCategory];
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-[#F1F5F9] to-white">
@@ -114,7 +94,7 @@ export default function Services() {
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map((category) => (
-            <Badge
+            <UiBadge
               key={category}
               onClick={() => setSelectedCategory(category)}
               className={`cursor-pointer px-6 py-3 text-sm font-medium transition-all duration-300 ${
@@ -124,7 +104,7 @@ export default function Services() {
               }`}
             >
               {category}
-            </Badge>
+            </UiBadge>
           ))}
         </div>
 
@@ -136,21 +116,25 @@ export default function Services() {
             const isExpanded = expandedService === serviceName;
 
             return (
-              <Card 
+              <Card
                 key={serviceName}
                 className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer ${
-                  isExpanded ? 'md:col-span-2 lg:col-span-3' : ''
+                  isExpanded ? "md:col-span-2 lg:col-span-3" : ""
                 }`}
-                onClick={() => setExpandedService(isExpanded ? null : serviceName)}
+                onClick={() =>
+                  setExpandedService(isExpanded ? null : serviceName)
+                }
               >
                 {/* Service Image Header */}
                 <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={service.image} 
+                  <img
+                    src={service.image}
                     alt={serviceName}
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                   />
-                  <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-80`} />
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-80`}
+                  />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center text-white">
                       <ServiceIcon className="w-16 h-16 mx-auto mb-4" />
@@ -169,18 +153,15 @@ export default function Services() {
                             key={index}
                             className="p-4 rounded-lg bg-gradient-to-br from-[#F1F5F9] to-white border border-[#38BDF8]/20 hover:border-[#2563EB]/50 hover:shadow-lg transition-all duration-300 group"
                           >
-                            <div className={`w-10 h-10 bg-gradient-to-br ${service.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                                {/* Placeholder method for string icon */}
-                                {typeof SubIcon === "string" ? (
-                                  <span className="text-white font-bold text-sm">{SubIcon}</span>
-                                ) : (
-                                  <SubIcon className="w-5 h-5 text-white" />
-                                )}
-                              </div>
-                              <span className="text-sm font-medium text-[#334155]">
-                                {subService.name}
-                              </span>
+                            <div
+                              className={`w-10 h-10 bg-gradient-to-br ${service.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform`}
+                            >
+                              <SubIcon className="w-5 h-5 text-white" />
                             </div>
+                            <span className="text-sm font-medium text-[#334155]">
+                              {subService.name}
+                            </span>
+                          </div>
                         );
                       })}
                     </div>

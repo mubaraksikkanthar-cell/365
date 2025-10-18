@@ -29,11 +29,11 @@ export default function PortfolioVicky() {
   ];
 
   const aboutPoints = [
-    'Passionate about creating user-centered designs that solve real problems',
-    'Expert in translating complex requirements into intuitive interfaces',
-    'Strong focus on accessibility and inclusive design principles',
-    'Collaborative approach with development teams for seamless implementation',
-    'Continuous learner staying updated with latest design trends and tools'
+    'Passionate about creating visually compelling designs that communicate ideas effectively',
+    'Expert in transforming concepts and brand identities into engaging visual content across digital and print media',
+    'Strong focus on aesthetics, color theory, typography, and visual hierarchy to deliver impactful designs',
+    'Collaborative approach with marketing, content, and development teams to ensure cohesive brand representation',
+    'Continuous learner, staying updated with the latest design trends, tools, and creative techniques'
   ];
 
   return (
